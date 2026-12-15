@@ -1,0 +1,19 @@
+name: Run Geocoding Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  geocode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas requests
+      - run: python geocode_test.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-geocoded-result
+          path: test_geocoded_result.csv
